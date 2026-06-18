@@ -1,0 +1,615 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:Poppins,sans-serif;
+}
+body{
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    height:100vh;
+
+    overflow:hidden;
+
+    background:linear-gradient(
+    135deg,
+    #ffd6e8,
+    #ffeaf4,
+    #fff6fb);
+
+}
+.container{
+
+    text-align:center;
+
+}
+h1{
+    font-size:55px;
+    color:#ff4f91;
+    font-weight:800;
+}
+
+h2{
+    font-family: 'Dancing Script', cursive;
+    font-size:65px;
+    margin-top:10px;
+    color:#ff5fa2;
+}       
+p{
+    margin-top:25px;
+    font-size:22px;
+    color:#555;
+    line-height:1.7;
+}
+button{
+
+    margin-top:50px;
+
+    padding:18px 45px;
+
+    border:none;
+
+    border-radius:50px;
+
+    cursor:pointer;
+
+    background:#ff5fa2;
+
+    color:white;
+
+    font-size:22px;
+
+    transition:.3s;
+
+}
+button:hover{
+
+    transform:scale(1.1);
+
+    box-shadow:
+    0 0 20px rgba(255,95,162,.5),
+    0 0 50px rgba(255,95,162,.3);
+
+}
+.container{
+    padding: 60px 80px;
+    border-radius: 35px;
+    background: rgba(255, 255, 255, 0.35);
+    backdrop-filter: blur(18px);
+    box-shadow: 0 25px 60px rgba(255, 95, 162, 0.25);
+    border: 1px solid rgba(255,255,255,0.5);
+    animation: fadeUp 1.2s ease;
+}
+
+h1, h2, p, button{
+    animation: fadeUp 1.2s ease both;
+}
+
+h2{ animation-delay: .2s; }
+p{ animation-delay: .4s; }
+button{ animation-delay: .6s; }
+
+@keyframes fadeUp{
+    from{
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to{
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+.hearts span{
+    position:absolute;
+    font-size:25px;
+    animation: float 10s linear infinite;
+    opacity:0.6;
+}
+.hearts span:nth-child(1){
+    left:10%;
+    animation-duration:8s;
+}
+
+.hearts span:nth-child(2){
+    left:25%;
+    animation-duration:12s;
+}
+
+.hearts span:nth-child(3){
+    left:40%;
+    animation-duration:9s;
+}
+
+.hearts span:nth-child(4){
+    left:60%;
+    animation-duration:11s;
+}
+
+.hearts span:nth-child(5){
+    left:75%;
+    animation-duration:10s;
+}
+
+.hearts span:nth-child(6){
+    left:85%;
+    animation-duration:13s;
+}
+
+.hearts span:nth-child(7){
+    left:95%;
+    animation-duration:8s;
+}
+@keyframes float{
+
+    from{
+        transform:translateY(100vh);
+        opacity:0;
+    }
+
+    20%{
+        opacity:0.7;
+    }
+
+    to{
+        transform:translateY(-100px);
+        opacity:0;
+    }
+
+}
+.hearts span:nth-child(8){
+    left: 5%;
+    animation-duration: 14s;
+    animation-delay: 2s;
+}
+
+.hearts span:nth-child(9){
+    left: 15%;
+    animation-duration: 11s;
+    animation-delay: 4s;
+}
+
+.hearts span:nth-child(10){
+    left: 32%;
+    animation-duration: 15s;
+    animation-delay: 1s;
+}
+
+.hearts span:nth-child(11){
+    left: 48%;
+    animation-duration: 12s;
+    animation-delay: 3s;
+}
+
+.hearts span:nth-child(12){
+    left: 68%;
+    animation-duration: 16s;
+    animation-delay: 2.5s;
+}
+
+.hearts span:nth-child(13){
+    left: 82%;
+    animation-duration: 10s;
+    animation-delay: 5s;
+}
+
+.hearts span:nth-child(14){
+    left: 90%;
+    animation-duration: 13s;
+    animation-delay: 1.5s;
+}
+
+.hearts span:nth-child(15){
+    left: 55%;
+    animation-duration: 17s;
+    animation-delay: 6s;
+}
+.hearts span:nth-child(odd){
+    font-size: 22px;
+}
+
+.hearts span:nth-child(even){
+    font-size: 32px;
+}
+
+.hearts span:nth-child(3n){
+    font-size: 18px;
+    opacity: 0.45;
+}
+.page{
+    display: none;
+}
+
+.page.active{
+    display: block;
+}
+
+.page.hide{
+    animation: fadeOut .6s ease forwards;
+}
+
+.page.show{
+    animation: fadeUp .8s ease forwards;
+}
+
+@keyframes fadeOut{
+    from{
+        opacity: 1;
+        transform: scale(1);
+    }
+
+    to{
+        opacity: 0;
+        transform: scale(0.95);
+    }
+}
+.hearts{
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.container{
+    position: relative;
+    z-index: 2;
+}
+.gallery-page{
+    width: 90%;
+    max-width: 1000px;
+}
+
+.gallery{
+    margin-top: 35px;
+    display: flex;
+    gap: 25px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.photo-card{
+    width: 250px;
+    padding: 15px;
+    border-radius: 25px;
+    background: rgba(255,255,255,0.55);
+    box-shadow: 0 15px 35px rgba(255, 95, 162, 0.18);
+    transition: 0.3s;
+}
+
+.photo-card:hover{
+    transform: translateY(-10px) scale(1.03);
+}
+
+.photo-card img{
+    width: 100%;
+    height: 280px;
+    object-fit: cover;
+    border-radius: 20px;
+}
+
+.photo-card p{
+    margin-top: 15px;
+    font-size: 15px;
+    line-height: 1.5;
+}
+@media (max-width: 768px){
+    .container{
+        width: 90%;
+        padding: 40px 25px;
+    }
+
+    h1{
+        font-size: 36px;
+    }
+
+    h2{
+        font-size: 48px;
+    }
+        .letter-box{
+        max-height: 320px;
+        padding: 22px;
+    }
+
+    #typedLetter{
+        font-size: 16px;
+        line-height: 1.6;
+    }
+
+
+    p{
+        font-size: 18px;
+    }
+
+    button{
+        font-size: 18px;
+        padding: 15px 30px;
+    }
+
+    .gallery-page{
+        width: 95%;
+        max-height: 90vh;
+        overflow-y: auto;
+    }
+
+    .photo-card{
+        width: 100%;
+        max-width: 280px;
+    }
+
+    .photo-card img{
+        height: 300px;
+    }
+}
+.quiz-options{
+    margin-top: 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    align-items: center;
+}
+
+.quiz-btn{
+    margin-top: 0;
+    width: 80%;
+    max-width: 420px;
+    font-size: 18px;
+    padding: 15px 25px;
+}
+
+#quizResult{
+    margin-top: 25px;
+    font-weight: 600;
+    color: #ff4f91;
+}
+.likes-page{
+    width: 90%;
+    max-width: 900px;
+}
+
+.likes-grid{
+    margin-top: 35px;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+}
+
+.like-card{
+    padding: 25px;
+    border-radius: 25px;
+    background: rgba(255,255,255,0.55);
+    box-shadow: 0 15px 35px rgba(255, 95, 162, 0.18);
+    font-size: 20px;
+    color: #ff4f91;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.like-card:hover{
+    transform: translateY(-8px) scale(1.03);
+    box-shadow: 0 20px 45px rgba(255, 95, 162, 0.28);
+}
+
+@media (max-width: 768px){
+    .likes-grid{
+        grid-template-columns: 1fr;
+    }
+
+    .like-card{
+        font-size: 17px;
+        padding: 20px;
+    }
+}
+.letter-page{
+    width: 90%;
+    max-width: 850px;
+}
+
+.letter-box{
+    margin-top: 25px;
+    padding: 28px;
+    max-height: 380px;
+    overflow-y: auto;
+    border-radius: 30px;
+    background: rgba(255,255,255,0.6);
+    box-shadow: 0 15px 35px rgba(255, 95, 162, 0.18);
+    text-align: left;
+    max-width: 100%;
+    overflow-wrap: break-word;
+    white-space: pre-line;
+}
+
+#typedLetter{
+    margin-top: 0;
+    font-size: 21px;
+    line-height: 1.9;
+    color: #555;
+}
+.letter-page{
+    width: 90%;
+    max-width: 850px;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding-bottom: 40px;
+}
+
+#typedLetter{
+    margin-top: 0;
+    font-size: 18px;
+    line-height: 1.7;
+    color: #555;
+    max-width: 100%;
+    overflow-wrap: break-word;
+    white-space: pre-line;
+}
+.proposal-page{
+    width: 90%;
+    max-width: 850px;
+}
+
+.proposal-buttons{
+    margin-top: 35px;
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+#yesButton{
+    background: #ff4f91;
+}
+
+#noButton,
+#sureNoButton{
+    background: #ff8fbd;
+}
+
+#thinkAgainButton{
+    background: #ff5fa2;
+}
+#letterButton{
+    margin-top: 35px;
+    display: inline-block;
+    opacity: 1;
+    visibility: visible;
+}
+#letterButton{
+    margin-top: 25px;
+}
+.proposal-page{
+    position: relative;
+}
+
+#noButton{
+    position: relative;
+}
+.proposal-buttons{
+    min-height: 160px;
+}
+
+#noButton{
+    position: relative;
+    transition: transform 0.25s ease;
+}   
+.proposal-buttons{
+    min-height: 180px;
+}
+
+#noButton{
+    position: relative;
+    transition: transform 0.25s ease;
+}
+.proposal-buttons{
+    min-height: 220px;
+    position: relative;
+}
+
+#noButton{
+    position: relative;
+    transition: transform 0.25s ease;
+    z-index: 5;
+}
+.proposal-buttons{
+    min-height: 240px;
+    position: relative;
+    width: 100%;
+    max-width: 500px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+#yesButton{
+    position: relative;
+    z-index: 2;
+}
+
+#noButton{
+    position: absolute;
+    left: 55%;
+    top: 0;
+    transition: 0.25s ease;
+    z-index: 5;
+}
+
+#yesButton{
+    position: relative;
+}
+.collage-page{
+    width: 92%;
+    max-width: 1000px;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.collage-grid{
+    margin-top: 30px;
+    columns: 4 180px;
+    column-gap: 15px;
+}
+
+.collage-grid img{
+    width: 100%;
+    margin-bottom: 15px;
+    border-radius: 18px;
+    break-inside: avoid;
+    box-shadow: 0 12px 28px rgba(255, 95, 162, 0.22);
+    transition: 0.3s;
+}
+
+.collage-grid img:hover{
+    transform: scale(1.04);
+}
+
+@media (max-width: 768px){
+    .collage-grid{
+        columns: 2 140px;
+    }
+}
+@media (max-width: 768px){
+    .proposal-buttons{
+        min-height: 260px;
+        max-width: 320px;
+    }
+
+    #noButton{
+        left: 50%;
+        top: 80px;
+    }
+}   
+.proposal-buttons{
+    min-height: 230px;
+    position: relative;
+}
+
+#noButton{
+    position: absolute;
+    left: 55%;
+    top: 0;
+    transition: left 0.22s ease, top 0.22s ease;
+    z-index: 999;
+}
+
+#yesButton{
+    position: relative;
+    z-index: 2;
+}
+
+@media (max-width: 768px){
+    .proposal-buttons{
+        min-height: 260px;
+    }
+
+    #noButton{
+        left: 50%;
+        top: 80px;
+    }
+}
